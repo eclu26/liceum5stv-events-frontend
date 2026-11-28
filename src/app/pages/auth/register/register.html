@@ -1,0 +1,203 @@
+<div class="auth-page">
+  <div class="auth-glow auth-glow--top" aria-hidden="true"></div>
+  <div class="auth-glow auth-glow--bottom" aria-hidden="true"></div>
+
+  <header class="auth-header">
+    <a class="auth-brand" routerLink="/" aria-label="На главную страницу">
+      <span class="auth-brand-mark" aria-hidden="true">5</span>
+      <span class="auth-brand-name"
+        >Лицей №5 <span class="auth-brand-divider">·</span> Ставрополь</span
+      >
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card auth-card--wide" aria-labelledby="register-title">
+      <div class="auth-heading">
+        <span class="auth-eyebrow">Регистрация</span>
+        <h1 id="register-title" class="auth-title">Создайте аккаунт</h1>
+        <p class="auth-subtitle">
+          Зарегистрируйтесь, чтобы участвовать в турнирах и следить за результатами команд.
+        </p>
+      </div>
+
+      <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="auth-grid">
+          <div class="auth-field">
+            <label class="auth-label" for="register-last-name">
+              Фамилия <span class="auth-required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="register-last-name"
+              class="auth-input"
+              type="text"
+              name="lastName"
+              formControlName="lastName"
+              autocomplete="family-name"
+              placeholder="Иванов"
+            />
+            @if (lastName.touched && lastName.hasError('required')) {
+              <p class="auth-error" role="alert">Укажите фамилию</p>
+            }
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="register-first-name">
+              Имя <span class="auth-required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="register-first-name"
+              class="auth-input"
+              type="text"
+              name="firstName"
+              formControlName="firstName"
+              autocomplete="given-name"
+              placeholder="Иван"
+            />
+            @if (firstName.touched && firstName.hasError('required')) {
+              <p class="auth-error" role="alert">Укажите имя</p>
+            }
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="register-middle-name">
+              Отчество <span class="auth-optional">(необязательно)</span>
+            </label>
+            <input
+              id="register-middle-name"
+              class="auth-input"
+              type="text"
+              name="middleName"
+              formControlName="middleName"
+              autocomplete="additional-name"
+              placeholder="Иванович"
+            />
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="register-nickname">
+              Никнейм <span class="auth-optional">(необязательно)</span>
+            </label>
+            <input
+              id="register-nickname"
+              class="auth-input"
+              type="text"
+              name="nickname"
+              formControlName="nickname"
+              autocomplete="nickname"
+              placeholder="basket5"
+            />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="register-birthday">
+            День рождения <span class="auth-required" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="register-birthday"
+            class="auth-input"
+            type="date"
+            name="birthday"
+            formControlName="birthday"
+            autocomplete="bday"
+            [max]="maxBirthday"
+          />
+          @if (birthday.touched && birthday.hasError('required')) {
+            <p class="auth-error" role="alert">Укажите дату рождения</p>
+          } @else if (birthday.touched && birthday.hasError('birthDate')) {
+            <p class="auth-error" role="alert">Дата рождения не может быть в будущем</p>
+          }
+        </div>
+
+        <div class="auth-field">
+          <label class="auth-label" for="register-phone">
+            Телефон <span class="auth-required" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="register-phone"
+            class="auth-input"
+            type="tel"
+            name="phone"
+            formControlName="phone"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="+7 (999) 123-45-67"
+            (blur)="onPhoneBlur()"
+            (input)="clearRegistrationError()"
+          />
+          @if (registrationError(); as error) {
+            <div class="auth-server-error" role="alert">
+              <span class="auth-server-error__icon" aria-hidden="true">!</span>
+              <span>{{ error }}</span>
+            </div>
+          }
+          @if (phone.touched && phone.hasError('required')) {
+            <p class="auth-error" role="alert">Укажите номер телефона</p>
+          } @else if (phone.touched && phone.hasError('phone')) {
+            <p class="auth-error" role="alert">
+              Неверный формат номера. Пример: +7 (999) 123-45-67
+            </p>
+          } @else {
+            <p class="auth-hint">Приведём номер к виду +7 (999) 123-45-67</p>
+          }
+        </div>
+
+        <div class="auth-grid">
+          <div class="auth-field">
+            <label class="auth-label" for="register-password">
+              Пароль <span class="auth-required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="register-password"
+              class="auth-input"
+              type="password"
+              name="password"
+              formControlName="password"
+              autocomplete="new-password"
+              placeholder="Придумайте пароль"
+            />
+            @if (password.touched && password.hasError('required')) {
+              <p class="auth-error" role="alert">Придумайте пароль</p>
+            }
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="register-confirm-password">
+              Повторите пароль <span class="auth-required" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="register-confirm-password"
+              class="auth-input"
+              type="password"
+              name="confirmPassword"
+              formControlName="confirmPassword"
+              autocomplete="new-password"
+              placeholder="Введите пароль ещё раз"
+              [class.auth-input--invalid]="
+                confirmPassword.touched && form.hasError('passwordMismatch')
+              "
+            />
+            @if (confirmPassword.touched && confirmPassword.hasError('required')) {
+              <p class="auth-error" role="alert">Повторите пароль</p>
+            } @else if (confirmPassword.touched && form.hasError('passwordMismatch')) {
+              <p class="auth-error" role="alert">Пароли не совпадают</p>
+            }
+          </div>
+        </div>
+
+        <button class="auth-submit" type="submit" [disabled]="form.invalid">
+          Зарегистрироваться
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Уже есть аккаунт? <a routerLink="/login">Войти</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <span>Лицей №5 · Ставрополь · 2026</span>
+  </footer>
+</div>
