@@ -1,1 +1,16 @@
 <router-outlet />
+
+@if (httpError.message(); as message) {
+  <div class="global-http-error" role="alert">
+    <span class="global-http-error__icon" aria-hidden="true">!</span>
+    <span class="global-http-error__message">{{ message }}</span>
+    <button
+      class="global-http-error__close"
+      type="button"
+      aria-label="Закрыть сообщение об ошибке"
+      (click)="httpError.clear()"
+    >
+      ×
+    </button>
+  </div>
+}

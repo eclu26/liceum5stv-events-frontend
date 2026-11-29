@@ -1,0 +1,95 @@
+<main class="profile-page">
+  <div class="profile-glow profile-glow--top" aria-hidden="true"></div>
+  <div class="profile-glow profile-glow--side" aria-hidden="true"></div>
+
+  <header class="profile-header">
+    <a class="brand" routerLink="/" aria-label="Лицей №5 — на главную">
+      <span class="brand-mark">5</span>
+      <span>Лицей <span class="brand-divider">·</span> Ставрополь</span>
+    </a>
+    <div class="profile-header-actions">
+      <a class="header-link team-return" [routerLink]="teamId ? ['/teams', teamId] : ['/teams']">
+        <span aria-hidden="true">←</span> К команде
+      </a>
+      <button class="header-link logout-button" type="button" (click)="onLogout()">Выйти</button>
+    </div>
+  </header>
+
+  <section class="profile-content" aria-labelledby="profile-title">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow"><span class="status-dot"></span> Участник команды</p>
+        <h1 id="profile-title">Профиль участника</h1>
+        <p class="page-subtitle">Основная информация об участнике команды</p>
+      </div>
+      <span class="member-chip"><span aria-hidden="true">✦</span> {{ profile().isAdmin ? 'Администратор' : 'Участник' }}</span>
+    </div>
+
+    <article class="profile-card">
+      <div class="identity-panel">
+        <div class="avatar" aria-hidden="true"><span>{{ profile().firstName.charAt(0) || 'Л' }}</span><i></i></div>
+        <p class="identity-overline">Участник турниров</p>
+        <h2>Информация об участнике</h2>
+        <p class="identity-copy">Основные данные участника команды</p>
+        <div class="identity-rule"><span></span><span></span><span></span></div>
+        <p class="identity-note">Лицей №5 <b>·</b> Ставрополь</p>
+      </div>
+
+      <div class="details-panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Персональные данные</p>
+            <h2>Информация профиля</h2>
+          </div>
+        </div>
+
+        <dl class="details-grid">
+          <div class="detail-item detail-item--wide">
+            <dt>Фамилия</dt>
+            <dd>{{ profile().lastName || '—' }}</dd>
+          </div>
+          <div class="detail-item">
+            <dt>Имя</dt>
+            <dd>{{ profile().firstName || '—' }}</dd>
+          </div>
+          <div class="detail-item">
+            <dt>Отчество</dt>
+            <dd>{{ profile().middleName || '—' }}</dd>
+          </div>
+          <div class="detail-item">
+            <dt>Никнейм</dt>
+            <dd>{{ profile().nickname || '—' }}</dd>
+          </div>
+          <div class="detail-item">
+            <dt>Дата рождения</dt>
+            <dd>{{ profile().birthDate || '—' }}</dd>
+          </div>
+          <div class="detail-item detail-item--wide">
+            <dt>Номер телефона</dt>
+            <dd>{{ profile().phone || '—' }}</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+
+    <footer class="profile-footer">
+      <span><span class="footer-mark">5</span> Лицей №5, Ставрополь</span>
+      <span>Ваше пространство в лицее</span>
+    </footer>
+  </section>
+</main>
+
+<nav class="bottom-tabs" aria-label="Основная навигация">
+  <a class="tab-button" routerLink="/tournaments">
+    <span class="tab-icon" aria-hidden="true">◈</span>
+    <span>Турниры</span>
+  </a>
+  <a class="tab-button tab-button--active" routerLink="/teams" aria-current="page">
+    <span class="tab-icon" aria-hidden="true">♧</span>
+    <span>Команды</span>
+  </a>
+  <a class="tab-button" routerLink="/profile">
+    <span class="tab-icon" aria-hidden="true">◉</span>
+    <span>Профиль</span>
+  </a>
+</nav>

@@ -59,7 +59,7 @@ export class Login {
     }).subscribe({
       next: (data: any) => {
         localStorage.setItem('jwt', data.jwt);
-        void this.router.navigate(['/profile']);
+        void this.router.navigate(['/tournaments']);
       },
       error: (err: unknown) => {
         if (err instanceof HttpErrorResponse && err.status === 404) {

@@ -139,7 +139,7 @@ export class Register {
         }).subscribe({
           next: (data: any) => {
             localStorage.setItem('jwt', data.jwt);
-            void this.router.navigate(['/profile']);
+            void this.router.navigate(['/tournaments']);
           },
           error: (err) => console.error(err),
         });

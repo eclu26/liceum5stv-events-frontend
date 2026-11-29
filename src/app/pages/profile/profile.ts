@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '../../user';
 
@@ -18,7 +18,7 @@ interface ProfileData {
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
-export class Profile implements OnInit {
+export class Profile {
   private userApi = inject(User);
   private readonly router = inject(Router);
 

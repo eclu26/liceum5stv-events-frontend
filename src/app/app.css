@@ -1,0 +1,62 @@
+.global-http-error {
+  position: fixed;
+  z-index: 1000;
+  top: max(1rem, env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: min(34rem, calc(100% - 2rem));
+  padding: .9rem 1rem;
+  border: 1px solid rgba(255, 123, 123, .3);
+  border-radius: 1rem;
+  background: rgba(30, 19, 21, .96);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .45);
+  color: #ffc1c1;
+  font: 500 .88rem/1.45 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  backdrop-filter: blur(16px);
+  transform: translateX(-50%);
+  animation: global-error-enter .2s ease-out;
+}
+
+.global-http-error__icon {
+  display: grid;
+  flex: 0 0 1.4rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border: 1px solid rgba(255, 123, 123, .45);
+  border-radius: 50%;
+  color: #ff9b9b;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.global-http-error__message { flex: 1; }
+
+.global-http-error__close {
+  display: grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: .6rem;
+  background: transparent;
+  color: rgba(255, 193, 193, .75);
+  font: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.global-http-error__close:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.global-http-error__close:focus-visible { outline: 2px solid #ff9b9b; outline-offset: 2px; }
+
+@keyframes global-error-enter {
+  from { opacity: 0; transform: translate(-50%, -.4rem); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-http-error { animation: none; }
+}

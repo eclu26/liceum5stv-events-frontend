@@ -12,11 +12,11 @@ export class User {
     private readonly API_URL = environment.apiUrl;
 
     postRegister(data: any): Observable<any> {
-        return this.http.post(`${this.API_URL}/users/register`, data)
+        return this.http.post(`${this.API_URL}/users/register`, data);
     }
 
     postAuth(data: any): Observable<any> {
-        return this.http.post(`${this.API_URL}/users/auth`, data)
+        return this.http.post(`${this.API_URL}/users/auth`, data);
     }
 
     getCheckLoggedUser(token: any): Observable<any> {
@@ -25,5 +25,9 @@ export class User {
             Authorization: `Bearer ${token}`
             }
         });
+    }
+
+    getUser(id: any): Observable<any> {
+        return this.http.get(`${this.API_URL}/users/${id}`);
     }
 }

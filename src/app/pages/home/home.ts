@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -7,4 +7,12 @@ import { RouterLink } from '@angular/router';
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
-export class Home {}
+export class Home implements OnInit {
+  private readonly router = inject(Router);
+
+  ngOnInit(): void {
+    if (localStorage.getItem('jwt')) {
+      void this.router.navigateByUrl('/tournaments');
+    }
+  }
+}

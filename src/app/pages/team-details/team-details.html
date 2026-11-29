@@ -1,0 +1,55 @@
+<main class="tournaments-page">
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="page-header">
+    <a class="brand" routerLink="/" aria-label="На главную">
+      <span class="brand-mark">5</span>
+      <span>Лицей <span class="brand-divider">·</span> Ставрополь</span>
+    </a>
+  </header>
+
+  <section class="tournaments-content" aria-labelledby="team-title">
+    <div class="page-heading">
+      <p class="eyebrow"><span class="status-dot"></span> Страница команды</p>
+      <h1 id="team-title">{{ teamTitle() }}</h1>
+      <p class="page-subtitle">ID команды: {{ teamId }}</p>
+    </div>
+
+    <section class="team-members" aria-labelledby="members-title">
+      <h2 id="members-title">Участники</h2>
+      <div class="member-list">
+        @for (member of members(); track member.id) {
+          <article class="member-card">
+            <span class="member-name">{{ member.surname }} {{ member.name }} {{ member.middle_name }}</span>
+            <a
+              class="tournament-action"
+              [routerLink]="['/users', member.id]"
+              [queryParams]="{ teamId: teamId }"
+            >
+              Страница пользователя
+            </a>
+          </article>
+        } @empty {
+          <p class="empty-state">Участники не найдены.</p>
+        }
+      </div>
+    </section>
+
+    <a class="tournament-action" routerLink="/teams">← К списку команд</a>
+  </section>
+</main>
+
+<nav class="bottom-tabs" aria-label="Основная навигация">
+  <a class="tab-button" routerLink="/tournaments">
+    <span class="tab-icon" aria-hidden="true">◈</span>
+    <span>Турниры</span>
+  </a>
+  <a class="tab-button tab-button--active" routerLink="/teams" aria-current="page">
+    <span class="tab-icon" aria-hidden="true">♧</span>
+    <span>Команды</span>
+  </a>
+  <a class="tab-button" routerLink="/profile">
+    <span class="tab-icon" aria-hidden="true">◉</span>
+    <span>Профиль</span>
+  </a>
+</nav>

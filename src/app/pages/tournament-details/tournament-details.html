@@ -1,0 +1,64 @@
+<main class="tournaments-page">
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="page-header">
+    <a class="brand" routerLink="/" aria-label="На главную">
+      <span class="brand-mark">5</span>
+      <span>Лицей <span class="brand-divider">·</span> Ставрополь</span>
+    </a>
+  </header>
+
+  <section class="tournaments-content" aria-labelledby="tournament-title">
+    <div class="page-heading">
+      <p class="eyebrow"><span class="status-dot"></span> Страница турнира</p>
+      <h1 id="tournament-title">{{ tournamentTitle }}</h1>
+      @if (tournamentWhen) {
+        <p class="page-subtitle">
+          <time [attr.datetime]="tournamentWhen">
+            {{ tournamentWhen | date: 'dd.MM.yyyy' }} · {{ tournamentWhen | date: 'HH:mm' }}
+          </time>
+        </p>
+      }
+    </div>
+
+    <section class="team-members" aria-labelledby="tournament-teams-title">
+      <h2 id="tournament-teams-title">Команды турнира</h2>
+      <div class="tournament-list">
+        @for (team of teams(); track team.id) {
+          <article class="tournament-card">
+            <span class="card-mark" aria-hidden="true">◈</span>
+            <div class="card-content">
+              <h2>{{ team.title }}</h2>
+            </div>
+            <a
+              class="tournament-action"
+              [routerLink]="['/teams', team.id]"
+              [queryParams]="{ title: team.title }"
+            >
+              Открыть команду
+            </a>
+          </article>
+        } @empty {
+          <p class="empty-state">Команды пока не добавлены.</p>
+        }
+      </div>
+    </section>
+
+    <a class="tournament-action tournament-back" routerLink="/tournaments">← К турнирам</a>
+  </section>
+</main>
+
+<nav class="bottom-tabs" aria-label="Основная навигация">
+  <a class="tab-button tab-button--active" routerLink="/tournaments" aria-current="page">
+    <span class="tab-icon" aria-hidden="true">◈</span>
+    <span>Турниры</span>
+  </a>
+  <a class="tab-button" routerLink="/teams">
+    <span class="tab-icon" aria-hidden="true">♧</span>
+    <span>Команды</span>
+  </a>
+  <a class="tab-button" routerLink="/profile">
+    <span class="tab-icon" aria-hidden="true">◉</span>
+    <span>Профиль</span>
+  </a>
+</nav>
