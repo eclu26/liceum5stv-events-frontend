@@ -16,4 +16,20 @@ export class Team {
     getMembers(id: any): Observable<any> {
         return this.http.get(`${this.API_URL}/teams/${id}/get-members`);
     }
+
+    postCreate(token: any, data: any): Observable<any> {
+        return this.http.post(`${this.API_URL}/teams/create`, data, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+    }
+
+    postAddMember(token: any, teamId: any, data: any): Observable<any> {
+        return this.http.post(`${this.API_URL}/teams/${teamId}/add-member`, data, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+    }
 }

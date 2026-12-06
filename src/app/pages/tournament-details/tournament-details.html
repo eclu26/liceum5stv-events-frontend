@@ -22,7 +22,14 @@
     </div>
 
     <section class="team-members" aria-labelledby="tournament-teams-title">
-      <h2 id="tournament-teams-title">Команды турнира</h2>
+      <div class="team-members-heading">
+        <h2 id="tournament-teams-title">Команды турнира</h2>
+        @if (isAdmin()) {
+          <button class="tournament-action" type="button" (click)="openTeamMenu()">
+            Добавить команды
+          </button>
+        }
+      </div>
       <div class="tournament-list">
         @for (team of teams(); track team.id) {
           <article class="tournament-card">
@@ -33,7 +40,12 @@
             <a
               class="tournament-action"
               [routerLink]="['/teams', team.id]"
-              [queryParams]="{ title: team.title }"
+              [queryParams]="{
+                title: team.title,
+                tournamentId: tournamentId,
+                tournamentTitle: tournamentTitle,
+                tournamentWhen: tournamentWhen
+              }"
             >
               Открыть команду
             </a>
@@ -43,6 +55,59 @@
         }
       </div>
     </section>
+
+    @if (isTeamMenuOpen()) {
+      <div class="team-picker-backdrop" (click)="closeTeamMenu()">
+        <section
+          class="team-picker"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="team-picker-title"
+          (click)="$event.stopPropagation()"
+        >
+          <div class="team-picker-heading">
+            <div>
+              <p class="eyebrow">Турнир</p>
+              <h2 id="team-picker-title">Выберите команду</h2>
+            </div>
+            <button class="team-picker-close" type="button" aria-label="Закрыть" (click)="closeTeamMenu()">×</button>
+          </div>
+          <label class="team-picker-search-label" for="team-picker-search">Поиск команды</label>
+          <input
+            id="team-picker-search"
+            class="team-picker-search"
+            type="search"
+            placeholder="Введите название"
+            [value]="teamSearch()"
+            (input)="teamSearch.set($any($event.target).value)"
+          />
+          <div class="team-picker-list">
+            @if (teamLoadError()) {
+              <p class="empty-state" role="alert">Не удалось загрузить список команд.</p>
+            } @else {
+              @for (team of filteredTeams(); track team.id) {
+                <article class="team-picker-item">
+                  <span class="card-mark" aria-hidden="true">◈</span>
+                  <span>{{ team.title }}</span>
+                  @if (!isTeamInTournament(team)) {
+                    <button
+                      class="tournament-action team-picker-add"
+                      type="button"
+                      [disabled]="isTeamBeingAdded(team)"
+                      (click)="addTeamToTournament(team)"
+                    >
+                      {{ isTeamBeingAdded(team) ? 'Добавляем…' : 'Добавить' }}
+                    </button>
+                  }
+                </article>
+              } @empty {
+                <p class="empty-state">Команды не найдены.</p>
+              }
+            }
+          </div>
+        </section>
+      </div>
+    }
 
     <a class="tournament-action tournament-back" routerLink="/tournaments">← К турнирам</a>
   </section>

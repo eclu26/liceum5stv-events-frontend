@@ -16,4 +16,20 @@ export class TournamentsAPI {
     getMembers(id: any): Observable<any> {
         return this.http.get(`${this.API_URL}/tournaments/${id}/get-members`);
     }
+
+    postCreate(token: any, data: any): Observable<any> {
+        return this.http.post(`${this.API_URL}/tournaments/create`, data, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+    }
+
+    postAddMember(token: any, tournamentId: any, data: any): Observable<any> {
+        return this.http.post(`${this.API_URL}/tournaments/${tournamentId}/add-member`, data, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+    }
 }

@@ -16,7 +16,14 @@
     </div>
 
     <section class="team-members" aria-labelledby="members-title">
-      <h2 id="members-title">Участники</h2>
+      <div class="team-members-heading">
+        <h2 id="members-title">Участники</h2>
+        @if (isAdmin()) {
+          <button class="tournament-action" type="button" (click)="openMemberMenu()">
+            Добавить участников
+          </button>
+        }
+      </div>
       <div class="member-list">
         @for (member of members(); track member.id) {
           <article class="member-card">
@@ -35,7 +42,70 @@
       </div>
     </section>
 
-    <a class="tournament-action" routerLink="/teams">← К списку команд</a>
+    @if (isMemberMenuOpen()) {
+      <div class="team-picker-backdrop" (click)="closeMemberMenu()">
+        <section
+          class="team-picker"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="member-picker-title"
+          (click)="$event.stopPropagation()"
+        >
+          <div class="team-picker-heading">
+            <div>
+              <p class="eyebrow">{{ teamTitle() }}</p>
+              <h2 id="member-picker-title">Выберите участника</h2>
+            </div>
+            <button class="team-picker-close" type="button" aria-label="Закрыть" (click)="closeMemberMenu()">×</button>
+          </div>
+          <label class="team-picker-search-label" for="member-picker-search">Поиск пользователя</label>
+          <input
+            id="member-picker-search"
+            class="team-picker-search"
+            type="search"
+            placeholder="Введите имя или фамилию"
+            [value]="userSearch()"
+            (input)="userSearch.set($any($event.target).value)"
+          />
+          <div class="team-picker-list">
+            @if (userLoadError()) {
+              <p class="empty-state" role="alert">Не удалось загрузить список пользователей.</p>
+            } @else {
+              @for (user of filteredUsers(); track user.id) {
+                <article class="team-picker-item">
+                  <span class="card-mark" aria-hidden="true">◉</span>
+                  <span class="team-picker-user-name">{{ getUserDisplayName(user) }}</span>
+                  @if (!isUserInTeam(user)) {
+                    <button
+                      class="tournament-action team-picker-add"
+                      type="button"
+                      [disabled]="isUserBeingAdded(user)"
+                      (click)="addUserToTeam(user)"
+                    >
+                      {{ isUserBeingAdded(user) ? 'Добавляем…' : 'Добавить' }}
+                    </button>
+                  }
+                </article>
+              } @empty {
+                <p class="empty-state">Пользователи не найдены.</p>
+              }
+            }
+          </div>
+        </section>
+      </div>
+    }
+
+    @if (sourceTournamentId) {
+      <a
+        class="tournament-action"
+        [routerLink]="['/tournaments', sourceTournamentId]"
+        [queryParams]="{ title: sourceTournamentTitle, when: sourceTournamentWhen }"
+      >
+        ← К турниру {{ sourceTournamentTitle || '' }}
+      </a>
+    } @else {
+      <a class="tournament-action" routerLink="/teams">← К списку команд</a>
+    }
   </section>
 </main>
 

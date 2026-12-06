@@ -22,12 +22,15 @@ export class User {
     getCheckLoggedUser(token: any): Observable<any> {
         return this.http.get(`${this.API_URL}/users/check-logged-user`, {
             headers: {
-            Authorization: `Bearer ${token}`
+                Authorization: `Bearer ${token}`
             }
         });
     }
 
     getUser(id: any): Observable<any> {
         return this.http.get(`${this.API_URL}/users/${id}`);
+    }
+    getAll(): Observable<any> {
+        return this.http.get(`${this.API_URL}/users/get-all`);
     }
 }

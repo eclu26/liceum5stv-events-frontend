@@ -1,0 +1,56 @@
+<main class="tournaments-page">
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="page-header">
+    <a class="brand" routerLink="/" aria-label="На главную">
+      <span class="brand-mark">5</span>
+      <span>Лицей <span class="brand-divider">·</span> Ставрополь</span>
+    </a>
+  </header>
+
+  <section class="tournaments-content" aria-labelledby="create-tournament-title">
+    <div class="page-heading">
+      <p class="eyebrow"><span class="status-dot"></span> Расписание</p>
+      <h1 id="create-tournament-title">Создать турнир</h1>
+      <p class="page-subtitle">Укажите название и время проведения турнира</p>
+    </div>
+
+    <form class="tournament-form" (submit)="onSubmit($event)">
+      <div class="tournament-form-field">
+        <label for="tournament-title">Название</label>
+        <input id="tournament-title" name="title" type="text" placeholder="Например, Кубок лицея" required />
+      </div>
+
+      <div class="tournament-form-field">
+        <label for="tournament-date">Дата</label>
+        <input id="tournament-date" name="date" type="date" required />
+      </div>
+
+      <div class="tournament-form-field">
+        <label for="tournament-time">Время</label>
+        <input id="tournament-time" name="time" type="time" step="60" required />
+      </div>
+
+      <div class="tournament-form-actions">
+        <button class="tournament-action" type="submit">Создать турнир</button>
+        <a class="tournament-action tournament-back" routerLink="/tournaments">← К списку турниров</a>
+      </div>
+
+    </form>
+  </section>
+</main>
+
+<nav class="bottom-tabs" aria-label="Основная навигация">
+  <a class="tab-button tab-button--active" routerLink="/tournaments" aria-current="page">
+    <span class="tab-icon" aria-hidden="true">◈</span>
+    <span>Турниры</span>
+  </a>
+  <a class="tab-button" routerLink="/teams">
+    <span class="tab-icon" aria-hidden="true">♧</span>
+    <span>Команды</span>
+  </a>
+  <a class="tab-button" routerLink="/profile">
+    <span class="tab-icon" aria-hidden="true">◉</span>
+    <span>Профиль</span>
+  </a>
+</nav>
