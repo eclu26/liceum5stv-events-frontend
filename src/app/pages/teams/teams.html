@@ -33,6 +33,9 @@
           >
             Открыть команду
           </a>
+          @if (isAdmin()) {
+            <button class="tournament-action danger-action" type="button" (click)="deleteTeam(team)">Удалить команду</button>
+          }
         </article>
       } @empty {
         <p class="empty-state">Команды пока не добавлены.</p>

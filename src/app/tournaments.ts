@@ -32,4 +32,16 @@ export class TournamentsAPI {
             }
         });
     }
+
+    deleteMember(token: any, tournamentId: any, teamId: any): Observable<any> {
+        return this.http.delete(`${this.API_URL}/tournaments/${tournamentId}/members/${teamId}`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+    }
+
+    deleteTournament(token: any, tournamentId: any): Observable<any> {
+        return this.http.delete(`${this.API_URL}/tournaments/${tournamentId}`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+    }
 }

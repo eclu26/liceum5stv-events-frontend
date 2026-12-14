@@ -40,6 +40,9 @@
           >
             Открыть турнир
           </a>
+          @if (isAdmin()) {
+            <button class="tournament-action danger-action" type="button" (click)="deleteTournament(tournament)">Удалить турнир</button>
+          }
         </article>
       } @empty {
         <p class="empty-state">Пока нет запланированных турниров.</p>

@@ -25,6 +25,14 @@ export class Teams {
     this.teams.set(teams);
   }
 
+  deleteTeam(team: Team): void {
+    if (!confirm(`Удалить команду «${team.title}»?`)) return;
+    this.teamAPI.deleteTeam(localStorage.getItem('jwt'), team.id).subscribe({
+      next: () => this.teams.update((teams) => teams.filter((current) => current.id !== team.id)),
+      error: (err) => console.error(err),
+    });
+  }
+
   ngOnInit(): void {
     this.teamAPI.getAll().subscribe({
       next: (data) => {

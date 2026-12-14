@@ -32,4 +32,16 @@ export class Team {
             }
         });
     }
+
+    deleteMember(token: any, teamId: any, userId: any): Observable<any> {
+        return this.http.delete(`${this.API_URL}/teams/${teamId}/members/${userId}`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+    }
+
+    deleteTeam(token: any, teamId: any): Observable<any> {
+        return this.http.delete(`${this.API_URL}/teams/${teamId}`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+    }
 }

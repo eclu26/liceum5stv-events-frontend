@@ -49,6 +49,9 @@
             >
               Открыть команду
             </a>
+            @if (isAdmin()) {
+              <button class="tournament-action danger-action" type="button" (click)="removeTeamFromTournament(team)">Убрать</button>
+            }
           </article>
         } @empty {
           <p class="empty-state">Команды пока не добавлены.</p>
@@ -89,7 +92,9 @@
                 <article class="team-picker-item">
                   <span class="card-mark" aria-hidden="true">◈</span>
                   <span>{{ team.title }}</span>
-                  @if (!isTeamInTournament(team)) {
+                  @if (isTeamInTournament(team)) {
+                    <button class="tournament-action danger-action team-picker-add" type="button" (click)="removeTeamFromTournament(team)">Убрать</button>
+                  } @else {
                     <button
                       class="tournament-action team-picker-add"
                       type="button"

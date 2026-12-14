@@ -108,6 +108,13 @@ export class TeamDetails {
     });
   }
 
+  protected removeUserFromTeam(user: TeamMember): void {
+    this.teamAPI.deleteMember(localStorage.getItem('jwt'), this.teamId, user.id).subscribe({
+      next: () => this.members.update((members) => members.filter((member) => String(member.id) !== String(user.id))),
+      error: (err) => console.error(err),
+    });
+  }
+
   protected isUserInTeam(user: TeamMember): boolean {
     return this.members().some((member) => String(member.id) === String(user.id));
   }

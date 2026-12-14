@@ -113,6 +113,14 @@ export class TournamentDetails implements OnInit {
     });
   }
 
+  protected removeTeamFromTournament(team: TournamentTeam): void {
+    if (!this.tournamentId) return;
+    this.tournamentsApi.deleteMember(localStorage.getItem('jwt'), this.tournamentId, team.id).subscribe({
+      next: () => this.teams.update((teams) => teams.filter((current) => String(current.id) !== String(team.id))),
+      error: (err) => console.error(err),
+    });
+  }
+
   protected isTeamInTournament(team: TournamentTeam): boolean {
     return this.teams().some((tournamentTeam) => String(tournamentTeam.id) === String(team.id));
   }

@@ -27,6 +27,14 @@ export class Tournaments {
     this.tournaments.set(tournaments);
   }
 
+  deleteTournament(tournament: Tournament): void {
+    if (!confirm(`Удалить турнир «${tournament.title}»?`)) return;
+    this.tournamentsApi.deleteTournament(localStorage.getItem('jwt'), tournament.id).subscribe({
+      next: () => this.tournaments.update((items) => items.filter((item) => item.id !== tournament.id)),
+      error: (err) => console.error(err),
+    });
+  }
+
   ngOnInit(): void {
     this.tournamentsApi.getAll().subscribe({
       next: (data) => {

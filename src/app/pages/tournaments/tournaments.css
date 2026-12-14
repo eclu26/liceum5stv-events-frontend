@@ -271,6 +271,7 @@
 }
 .team-picker {
   display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   gap: .9rem;
   width: min(100%, 34rem);
   max-height: min(80vh, 42rem);
@@ -307,7 +308,7 @@
   font: inherit;
 }
 .team-picker-search:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
-.team-picker-list { display: grid; gap: .55rem; overflow-y: auto; }
+.team-picker-list { display: grid; gap: .55rem; min-height: 0; max-height: 55vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .team-picker-item {
   display: flex;
   align-items: center;
@@ -321,6 +322,7 @@
   overflow-wrap: anywhere;
 }
 .team-picker-add { margin-left: auto; }
+.danger-action { border-color: rgba(255, 112, 98, .35); color: #ff9a8b; }
 .team-picker-user-name { min-width: 0; overflow-wrap: anywhere; }
 
 .bottom-tabs {

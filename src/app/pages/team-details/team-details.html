@@ -35,6 +35,9 @@
             >
               Страница пользователя
             </a>
+            @if (isAdmin()) {
+              <button class="tournament-action danger-action" type="button" (click)="removeUserFromTeam(member)">Убрать</button>
+            }
           </article>
         } @empty {
           <p class="empty-state">Участники не найдены.</p>
@@ -75,7 +78,9 @@
                 <article class="team-picker-item">
                   <span class="card-mark" aria-hidden="true">◉</span>
                   <span class="team-picker-user-name">{{ getUserDisplayName(user) }}</span>
-                  @if (!isUserInTeam(user)) {
+                  @if (isUserInTeam(user)) {
+                    <button class="tournament-action danger-action team-picker-add" type="button" (click)="removeUserFromTeam(user)">Убрать</button>
+                  } @else {
                     <button
                       class="tournament-action team-picker-add"
                       type="button"
