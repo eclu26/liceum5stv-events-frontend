@@ -243,6 +243,12 @@
 }
 
 .team-members { margin-bottom: 1.5rem; }
+.tournament-bracket { margin-bottom: 1.75rem; }
+.tournament-bracket-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
+.tournament-bracket-heading h2 { margin: 0; font-size: 1.15rem; }
+.tournament-bracket-image { margin: 0; padding: .6rem; overflow: auto; border: 1px solid var(--line); border-radius: 1rem; background: rgba(20, 20, 23, .78); }
+.tournament-bracket-image img { display: block; width: 100%; height: auto; border-radius: .55rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .team-members-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; }
 .team-members-heading > h2 { margin: 0; font-size: 1.15rem; }
 .member-list { display: grid; gap: .65rem; }

@@ -44,4 +44,17 @@ export class TournamentsAPI {
             headers: { Authorization: `Bearer ${token}` }
         });
     }
+
+    getBracket(tournamentId: any): Observable<{ url: string }> {
+        return this.http.get<{ url: string }>(`${this.API_URL}/tournaments/${tournamentId}/bracket`);
+    }
+
+    uploadBracket(token: any, tournamentId: any, file: File): Observable<{ url: string }> {
+        return this.http.post<{ url: string }>(`${this.API_URL}/tournaments/${tournamentId}/bracket`, file, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': file.type,
+            }
+        });
+    }
 }

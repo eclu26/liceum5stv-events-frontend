@@ -21,6 +21,44 @@
       }
     </div>
 
+    <section class="tournament-bracket" aria-labelledby="bracket-title">
+      <div class="tournament-bracket-heading">
+        <h2 id="bracket-title">Турнирная сетка</h2>
+        @if (isAdmin()) {
+          <input
+            #bracketFileInput
+            class="visually-hidden"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            (change)="onBracketFileSelected($event)"
+          />
+          <button
+            class="tournament-action"
+            type="button"
+            [disabled]="isUploadingBracket()"
+            (click)="bracketFileInput.click()"
+          >
+            {{ isUploadingBracket() ? 'Загружаем…' : (bracketUrl() ? 'Обновить сетку' : 'Загрузить сетку') }}
+          </button>
+        }
+      </div>
+      @if (bracketLoadError()) {
+        <p class="tournament-form-error" role="alert">Не удалось загрузить турнирную сетку.</p>
+      } @else if (bracketUrl(); as url) {
+        <figure class="tournament-bracket-image">
+          <img [src]="url" [alt]="'Турнирная сетка: ' + tournamentTitle" />
+        </figure>
+      } @else if (bracketLoaded()) {
+        <p class="empty-state">Сетка пока не загружена.</p>
+      }
+      @if (bracketUploadError()) {
+        <p class="tournament-form-error" role="alert">Не удалось загрузить изображение. Проверьте формат и размер файла (до 10 МБ).</p>
+      }
+      @if (isAdmin()) {
+        <p class="tournament-form-hint">Поддерживаются PNG, JPEG и WebP, до 10 МБ. Новая сетка заменит текущую.</p>
+      }
+    </section>
+
     <section class="team-members" aria-labelledby="tournament-teams-title">
       <div class="team-members-heading">
         <h2 id="tournament-teams-title">Команды турнира</h2>

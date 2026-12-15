@@ -32,6 +32,11 @@ export class TournamentDetails implements OnInit {
   protected readonly teamSearch = signal('');
   protected readonly teamLoadError = signal(false);
   protected readonly addingTeamIds = signal<Set<string>>(new Set());
+  protected readonly bracketUrl = signal<string | null>(null);
+  protected readonly bracketLoaded = signal(false);
+  protected readonly bracketLoadError = signal(false);
+  protected readonly isUploadingBracket = signal(false);
+  protected readonly bracketUploadError = signal(false);
   protected readonly filteredTeams = computed(() => {
     const query = this.teamSearch().trim().toLocaleLowerCase();
     return this.availableTeams().filter((team) => team.title.toLocaleLowerCase().includes(query));
@@ -42,6 +47,19 @@ export class TournamentDetails implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.tournamentId) {
+      this.tournamentsApi.getBracket(this.tournamentId).subscribe({
+        next: ({ url }) => {
+          this.bracketUrl.set(url);
+          this.bracketLoaded.set(true);
+        },
+        error: (err) => {
+          this.bracketLoadError.set(err.status !== 404);
+          this.bracketLoaded.set(true);
+        },
+      });
+    }
+
     this.tournamentsApi.getMembers(this.tournamentId).subscribe({
       next: (data) => {
         console.log(data);
@@ -61,6 +79,28 @@ export class TournamentDetails implements OnInit {
       error: (err) => {
         console.log(err);
         return;
+      },
+    });
+  }
+
+  protected onBracketFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || !this.tournamentId) return;
+
+    this.isUploadingBracket.set(true);
+    this.bracketUploadError.set(false);
+    this.tournamentsApi.uploadBracket(localStorage.getItem('jwt'), this.tournamentId, file).subscribe({
+      next: ({ url }) => {
+        this.bracketUrl.set(url);
+        this.bracketLoaded.set(true);
+        this.isUploadingBracket.set(false);
+      },
+      error: (err) => {
+        console.error(err);
+        this.bracketUploadError.set(true);
+        this.isUploadingBracket.set(false);
       },
     });
   }
